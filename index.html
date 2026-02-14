@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #764ba2;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .question {
+            font-size: 1.5rem;
+            color: #444;
+            margin-bottom: 40px;
+            font-weight: 600;
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+
+        .retry-message {
+            font-size: 1.2rem;
+            color: #764ba2;
+            margin-bottom: 30px;
+            font-weight: 600;
+            animation: shake 0.5s ease-in-out;
+            min-height: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            padding: 15px 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            animation: fadeIn 1s ease-out 0.5s backwards;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #666;
+            animation: fadeIn 1s ease-out 0.5s backwards;
+        }
+
+        .no-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .celebration {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .celebration h2 {
+            font-family: 'Pacifico', cursive;
+            color: #f5576c;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .celebration p {
+            font-size: 1.3rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .heart-emoji {
+            font-size: 4rem;
+            animation: pulse 1s infinite;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .grow-1 {
+            animation: growButton 0.5s ease-out forwards;
+            font-size: 1.4rem !important;
+            padding: 18px 50px !important;
+        }
+
+        .grow-2 {
+            animation: growButton 0.5s ease-out forwards;
+            font-size: 1.6rem !important;
+            padding: 22px 60px !important;
+        }
+
+        .grow-3 {
+            animation: growButton 0.5s ease-out forwards;
+            font-size: 1.8rem !important;
+            padding: 25px 70px !important;
+        }
+
+        @keyframes growButton {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+            }
+            
+            .retry-message {
+                font-size: 1rem;
+            }
+            
+            button {
+                font-size: 1rem;
+                padding: 12px 30px;
+            }
+            
+            .grow-1 {
+                font-size: 1.2rem !important;
+                padding: 15px 40px !important;
+            }
+            
+            .grow-2 {
+                font-size: 1.4rem !important;
+                padding: 18px 50px !important;
+            }
+            
+            .grow-3 {
+                font-size: 1.6rem !important;
+                padding: 20px 60px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div class="heart" style="left: 10%; top: 20%; animation-delay: 0s;">💕</div>
+    <div class="heart" style="left: 85%; top: 30%; animation-delay: 1s;">💖</div>
+    <div class="heart" style="left: 20%; top: 70%; animation-delay: 2s;">💝</div>
+    <div class="heart" style="left: 75%; top: 60%; animation-delay: 3s;">💗</div>
+    <div class="heart" style="left: 50%; top: 15%; animation-delay: 1.5s;">💓</div>
+    <div class="heart" style="left: 40%; top: 80%; animation-delay: 2.5s;">💞</div>
+
+    <div class="container">
+        <div id="question-screen">
+            <h1>Hey Brooke! 💕</h1>
+            <p class="question">Will you be my Valentine(you better say yes🔪)?</p>
+            <div class="retry-message" id="retry-message"></div>
+            <div class="buttons">
+                <button class="yes-btn" id="yes-btn" onclick="sayYes()">Yes! 💖</button>
+                <button class="no-btn" id="no-btn" onclick="sayNo()">No, I hate you</button>
+            </div>
+        </div>
+
+        <div class="celebration" id="celebration">
+            <h2>Yay! 🎉</h2>
+            <div class="heart-emoji">💕</div>
+            <p>I knew you'd say yes!</p>
+            <p style="margin-top: 20px;">Happy Valentine's Day! 💖</p>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const retryMessages = [
+            "Hmm... I think you meant to hit Yes you you meanie....",
+            "Wow ok I see how it is... the Yes button is looking pretty good",
+            "One more time..."
+        ];
+
+        function sayNo() {
+            if (noCount < 3) {
+                // Show retry message
+                document.getElementById('retry-message').textContent = retryMessages[noCount];
+                
+                // Grow the Yes button
+                const yesBtn = document.getElementById('yes-btn');
+                yesBtn.classList.remove('grow-1', 'grow-2', 'grow-3');
+                
+                // Force reflow to restart animation
+                void yesBtn.offsetWidth;
+                
+                if (noCount === 0) {
+                    yesBtn.classList.add('grow-1');
+                } else if (noCount === 1) {
+                    yesBtn.classList.add('grow-2');
+                } else if (noCount === 2) {
+                    yesBtn.classList.add('grow-3');
+                }
+                
+                noCount++;
+            }
+            
+            // On the 4th attempt, convert No button to Yes
+            if (noCount === 3) {
+                const noBtn = document.getElementById('no-btn');
+                noBtn.textContent = 'Yes! 💖';
+                noBtn.classList.remove('no-btn');
+                noBtn.classList.add('yes-btn');
+                noBtn.onclick = sayYes;
+            }
+        }
+
+        function sayYes() {
+            document.getElementById('question-screen').style.display = 'none';
+            document.getElementById('celebration').style.display = 'block';
+            
+            // Create confetti effect with hearts
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const container = document.querySelector('.container');
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '💞'];
+            
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = '-50px';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.opacity = '0';
+                heart.style.pointerEvents = 'none';
+                heart.style.animation = `fall ${Math.random() * 2 + 2}s ease-in forwards`;
+                heart.style.animationDelay = Math.random() * 0.5 + 's';
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 4000);
+            }
+        }
+
+        // Add fall animation for confetti
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                0% {
+                    opacity: 1;
+                    transform: translateY(0) rotate(0deg);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translateY(600px) rotate(360deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
